@@ -1814,8 +1814,6 @@ pkgSec.style.display = "block";
 if (grade === "Form 4" || grade === "Form 5") {
 pkgSelect.innerHTML = '<option value="PakejA">Pakej A (5 Subjek Teras - RM190)</option>' +
 '<option value="PakejB">Pakej B (5 Subjek Sains Tulen - RM220)</option>' +
-'<option value="PakejA_Algebra">Pakej A (5 Subjek Teras) + Kelas Intensif Algebra (+RM80 = RM270)</option>' +
-'<option value="PakejB_Algebra">Pakej B (5 Subjek Sains Tulen) + Kelas Intensif Algebra (+RM80 = RM300)</option>' +
 '<option value="PakejA_Plus">Pakej A + Tambahan Subjek</option>' +
 '<option value="PakejB_Plus">Pakej B + Tambahan Subjek</option>' +
 '<option value="Custom">Pilihan Subjek (Custom)</option>';
@@ -1988,12 +1986,6 @@ cb.checked = pakejA.includes(cb.value);
 cb.disabled = true;
 } else if (pkg === "PakejB") {
 cb.checked = pakejB.includes(cb.value);
-cb.disabled = true;
-} else if (pkg === "PakejA_Algebra") {
-cb.checked = pakejA.includes(cb.value) || cb.value === "Kelas Intensif Algebra";
-cb.disabled = true;
-} else if (pkg === "PakejB_Algebra") {
-cb.checked = pakejB.includes(cb.value) || cb.value === "Kelas Intensif Algebra";
 cb.disabled = true;
 } else if (pkg === "PakejA_Plus") {
 if (pakejA.includes(cb.value)) {
