@@ -158,7 +158,7 @@ display: none;
 .upload-notice { background: #FEF3C7; border: 1px solid #FCD34D; border-radius: 6px; padding: 10px; margin-top: 12px; font-size: 13px; color: #78350F; line-height: 1.5; grid-column: span 2; }
 @media (max-width: 600px) { .upload-notice { grid-column: span 1; } }
 
-/* GAYA RINCIAN YURAN (DISELARASKAN DENGAN KALKULATOR) */
+/* GAYA RINCIAN YURAN */
 .fee-card { background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 10px; padding: 18px; margin-top: 20px; }
 .fee-breakdown-box { 
 background: white; 
@@ -529,6 +529,8 @@ var MAX_FILE_SIZE_MB = 5;
 var ordinalWords = ["Pertama", "Kedua", "Ketiga", "Keempat", "Kelima"];
 var PRIMARY_GRADES = ["Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6"];
 var LOWER_SEC_GRADES = ["Form 1", "Form 2", "Form 3"];
+var UPPER_SEC_GRADES = ["Form 4", "Form 5"];
+var ALL_SEC_GRADES = ["Form 1", "Form 2", "Form 3", "Form 4", "Form 5"];
 var MEMBACA_CORE_SUBJECTS = ["Membaca BM", "Membaca BI"];
 var MEMBACA_FLEX_EXTRA_SUBJECTS = ["Matematik", "Sains", "Sejarah"];
 var TAHUN3_REGULAR_SUBJECTS = ["Bahasa Inggeris", "Matematik", "Kelas Asas Matematik"];
@@ -597,8 +599,8 @@ var subjectsDataRegular = {
 "Form 1": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Intensif Algebra"],
 "Form 2": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
 "Form 3": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
-"Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
-"Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"]
+"Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun", "Kelas Intensif Algebra"],
+"Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun", "Kelas Intensif Algebra"]
 };
 
 var subjectsDataFull = {
@@ -610,8 +612,8 @@ var subjectsDataFull = {
 "Form 1": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Intensif Algebra"],
 "Form 2": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
 "Form 3": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
-"Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
-"Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
+"Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun", "Kelas Intensif Algebra"],
+"Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun", "Kelas Intensif Algebra"],
 "Lain-lain": ALL_COMBINED_SUBJECTS
 };
 
@@ -655,7 +657,7 @@ formatEl.value = "Regular";
 function getSelectedDec26Subjects(index) {
 var gradeEl = document.getElementById('grade2027_' + index);
 var grade = gradeEl ? gradeEl.value : "";
-if (!PRIMARY_GRADES.includes(grade) && !LOWER_SEC_GRADES.includes(grade)) return [];
+if (!PRIMARY_GRADES.includes(grade) && !ALL_SEC_GRADES.includes(grade)) return [];
 return Array.from(document.querySelectorAll('.dec26-item-' + index + ':checked')).map(function(cb) {
 return cb.value;
 });
@@ -1653,13 +1655,12 @@ function updateAsasMathNotice(index) {
 var noticeEl = document.getElementById('asasMathNotice_' + index);
 if (!noticeEl) return;
 var checkedSubjs = Array.from(document.querySelectorAll('.subj-item-' + index + ':checked')).map(cb => cb.value);
-var hist = dec26HistoryMap[index] || {};
 var msgs = [];
 if (checkedSubjs.includes("Kelas Asas Matematik")) {
-msgs.push("ℹ️ Kelas Asas Matematik terhad kepada 10 pelajar setiap sesi. Yuran bahan sambungan RM 30 (jika sambung dari Dis 2026) atau RM 35 (permulaan baharu). Pengesahan kekosongan tempat akan dimaklumkan oleh pihak pejabat PTTD.");
+msgs.push("ℹ️ Kelas Asas Matematik terhad kepada 10 pelajar setiap sesi. Yuran bahan sambungan RM 30 (jika sambung dari Dis 2026) atau RM 35 (permulaan baharu 2027). Pengesahan kekosongan tempat akan dimaklumkan oleh pihak pejabat PTTD.");
 }
 if (checkedSubjs.includes("Kelas Intensif Algebra")) {
-msgs.push("ℹ️ Sambungan Kelas Intensif Algebra (Jan–Okt 2027): Yuran bahan tambahan RM 30 (jika sambung dari Dis 2026) atau RM 35 (permulaan baharu). Yuran bulanan RM 100 (solo) atau +RM 80 jika diambil bersama subjek biasa lain.");
+msgs.push("ℹ️ Sambungan Kelas Intensif Algebra (2027): Yuran bahan tambahan RM 30 (jika sambung dari Dis 2026 — RM 5 cuti + RM 30 sambungan = RM 35) atau RM 35 (permulaan baharu 2027). Yuran bulanan RM 100 (solo) atau +RM 80 jika diambil bersama subjek biasa lain.");
 }
 if (msgs.length > 0) {
 noticeEl.innerHTML = msgs.join("<br>");
@@ -1718,7 +1719,7 @@ var gridEl = document.getElementById('dec26HolidayGrid_' + index);
 if (PRIMARY_GRADES.includes(grade)) {
 decBox.style.display = "block";
 titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — Tahun 3 hingga Tahun 6)";
-subEl.innerHTML = '1 Subjek: <strong>RM 100</strong> | Pakej 2 Subjek: <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan: <strong>RM 5/subjek</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>.';
+subEl.innerHTML = '1 Subjek: <strong>RM 100</strong> | Pakej 2 Subjek: <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan Cuti: <strong>RM 5/subjek</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>.';
 gridEl.innerHTML =
 '<label style="display:flex; align-items:center; gap:6px; background:white; border:1px solid #FCD34D; padding:7px 10px; border-radius:6px; margin:0; cursor:pointer;">' +
 '<input type="checkbox" class="dec26-item-' + index + '" value="Asas BI" onchange="onDec26CheckboxToggle(' + index + ')">' +
@@ -1728,10 +1729,11 @@ gridEl.innerHTML =
 '<input type="checkbox" class="dec26-item-' + index + '" value="Asas Matematik" onchange="onDec26CheckboxToggle(' + index + ')">' +
 '<span>Asas Matematik (DEC26)</span>' +
 '</label>';
-} else if (LOWER_SEC_GRADES.includes(grade)) {
+} else if (ALL_SEC_GRADES.includes(grade)) {
+var gradeTierText = UPPER_SEC_GRADES.includes(grade) ? "Tingkatan 4 & Tingkatan 5" : "Tingkatan 1 hingga Tingkatan 3";
 decBox.style.display = "block";
-titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — Tingkatan 1 hingga Tingkatan 3)";
-subEl.innerHTML = 'Kelas Intensif Algebra (Dis 2026): <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan: <strong>RM 5</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>. Jika mahu teruskan mulai Jan 2027, tanda <em>Kelas Intensif Algebra</em> di senarai subjek bawah.';
+titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — " + gradeTierText + ")";
+subEl.innerHTML = 'Kelas Intensif Algebra (Dis 2026): <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan Cuti: <strong>RM 5</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>. Jika mahu teruskan mulai 2027, tanda <em>Kelas Intensif Algebra</em> di senarai subjek bawah (baki bahan sambungan hanya RM 30).';
 gridEl.innerHTML =
 '<label style="display:flex; align-items:center; gap:6px; background:white; border:1px solid #FCD34D; padding:7px 10px; border-radius:6px; margin:0; cursor:pointer; grid-column: span 2;">' +
 '<input type="checkbox" class="dec26-item-' + index + '" value="Kelas Intensif Algebra" onchange="onDec26CheckboxToggle(' + index + ')">' +
@@ -1812,6 +1814,8 @@ pkgSec.style.display = "block";
 if (grade === "Form 4" || grade === "Form 5") {
 pkgSelect.innerHTML = '<option value="PakejA">Pakej A (5 Subjek Teras - RM190)</option>' +
 '<option value="PakejB">Pakej B (5 Subjek Sains Tulen - RM220)</option>' +
+'<option value="PakejA_Algebra">Pakej A (5 Subjek Teras) + Kelas Intensif Algebra (+RM80 = RM270)</option>' +
+'<option value="PakejB_Algebra">Pakej B (5 Subjek Sains Tulen) + Kelas Intensif Algebra (+RM80 = RM300)</option>' +
 '<option value="PakejA_Plus">Pakej A + Tambahan Subjek</option>' +
 '<option value="PakejB_Plus">Pakej B + Tambahan Subjek</option>' +
 '<option value="Custom">Pilihan Subjek (Custom)</option>';
@@ -1985,6 +1989,12 @@ cb.disabled = true;
 } else if (pkg === "PakejB") {
 cb.checked = pakejB.includes(cb.value);
 cb.disabled = true;
+} else if (pkg === "PakejA_Algebra") {
+cb.checked = pakejA.includes(cb.value) || cb.value === "Kelas Intensif Algebra";
+cb.disabled = true;
+} else if (pkg === "PakejB_Algebra") {
+cb.checked = pakejB.includes(cb.value) || cb.value === "Kelas Intensif Algebra";
+cb.disabled = true;
 } else if (pkg === "PakejA_Plus") {
 if (pakejA.includes(cb.value)) {
 cb.checked = true;
@@ -2003,6 +2013,9 @@ cb.disabled = false;
 }
 } else {
 cb.disabled = false;
+if (pkg === "Custom" && getSelectedDec26Subjects(index).length > 0 && !isRestoringDraft) {
+cb.checked = false;
+}
 }
 } else {
 if (pkg === "PakejAll") {
@@ -2057,10 +2070,15 @@ return regTotal + smallTotal + personalTotal;
 }
 
 if (format === "SmallGroup") {
-return count * 140;
+var hasAlgSG = selectedSubjectNames.includes("Kelas Intensif Algebra");
+var regSGCount = hasAlgSG ? (count - 1) : count;
+return (regSGCount * 140) + (hasAlgSG ? (regSGCount > 0 ? 80 : 100) : 0);
 }
 if (format === "Personal") {
-return (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") ? (count * 240) : (count * 200);
+var hasAlgP = selectedSubjectNames.includes("Kelas Intensif Algebra");
+var regPCount = hasAlgP ? (count - 1) : count;
+var pRate = (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") ? 240 : 200;
+return (regPCount * pRate) + (hasAlgP ? (regPCount > 0 ? 80 : 100) : 0);
 }
 
 if (grade === "Membaca") {
@@ -2111,30 +2129,37 @@ return normalSecCount * 45;
 }
 
 if (grade === "Form 4" || grade === "Form 5") {
-var hasAddMath = selectedSubjectNames.includes("Matematik Tambahan");
+var hasAlgebraUpper = selectedSubjectNames.includes("Kelas Intensif Algebra");
+var normalUpperSubjs = selectedSubjectNames.filter(function(s) { return s !== "Kelas Intensif Algebra"; });
+var uCount = normalUpperSubjs.length;
+var hasAddMath = normalUpperSubjs.includes("Matematik Tambahan");
 
-if (count === 1) {
-return hasAddMath ? 80 : 60;
-}
-
-if (count < 5) {
+var upperBaseFee = 0;
+if (uCount === 1) {
+upperBaseFee = hasAddMath ? 80 : 60;
+} else if (uCount > 1 && uCount < 5) {
 if (hasAddMath) {
-var nonAddMathCount = count - 1;
-return (nonAddMathCount * 45) + 70;
+var nonAddMathCount = uCount - 1;
+upperBaseFee = (nonAddMathCount * 45) + 70;
+} else {
+upperBaseFee = uCount * 45;
 }
-return count * 45;
-}
-
-if (count === 5) {
-return hasAddMath ? 220 : 190;
-}
-
-var extraSubjects = count - 5;
+} else if (uCount === 5) {
+upperBaseFee = hasAddMath ? 220 : 190;
+} else if (uCount > 5) {
+var extraSubjects = uCount - 5;
 if (hasAddMath) {
 var otherExtra = extraSubjects - 1;
-return 190 + 70 + (otherExtra * 45);
+upperBaseFee = 190 + 70 + (otherExtra * 45);
+} else {
+upperBaseFee = 190 + (extraSubjects * 45);
 }
-return 190 + (extraSubjects * 45);
+}
+
+if (hasAlgebraUpper) {
+upperBaseFee += (uCount === 0 ? 100 : 80);
+}
+return upperBaseFee;
 }
 
 return (count === 1) ? 60 : count * 45;
@@ -2176,7 +2201,7 @@ continue;
 var regFee = isVerifiedLama ? 0 : (hasDec26 ? 20 : 25);
 var dec26Fee = 0;
 if (hasDec26) {
-if (LOWER_SEC_GRADES.includes(grade)) {
+if (ALL_SEC_GRADES.includes(grade)) {
 dec26Fee = 180;
 } else {
 dec26Fee = (dec26Subjs.length >= 2) ? 180 : 100;
@@ -2192,30 +2217,27 @@ var s27MonthlyFee = computeMonthlyFee(grade, format, pkgVal, selectedRawNames, s
 var materialFeeTotal = 0;
 
 if (isDec26Only) {
+// Cuti Dis 2026 sahaja: RM 5/subjek
 materialFeeTotal = dec26Subjs.length * 5;
 } else {
+// 1. Kira yuran bahan Cuti Dis 2026 (RM 5/subjek) jika dipilih
+materialFeeTotal += dec26Subjs.length * 5;
+
+// 2. Kira yuran bahan Sesi 2027 (RM 35/subjek penuh, atau RM 30 sambungan jika sudah ambil cuti Dis 2026)
 selectedRawNames.forEach(function(subjek) {
-if (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") {
+if (subjek === "Kelas Asas Matematik") {
+var hadMathCuti = dec26Subjs.includes("Asas Matematik") || dec26Hist.hasAsasMathDec26;
+materialFeeTotal += hadMathCuti ? 30 : 35;
+} else if (subjek === "Kelas Intensif Algebra") {
+var hadAlgCuti = dec26Subjs.includes("Kelas Intensif Algebra") || dec26Hist.hasAlgebraDec26;
+materialFeeTotal += hadAlgCuti ? 30 : 35;
+} else if (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") {
 if (subjek === "Matematik" || subjek === "Matematik Tambahan" || subjek === "Fizik") materialFeeTotal += 50;
 else materialFeeTotal += 35;
-} else if (subjek === "Kelas Asas Matematik" && dec26Hist.hasAsasMathDec26 && !dec26Subjs.includes("Asas Matematik")) {
-materialFeeTotal += 30;
-} else if (subjek === "Kelas Intensif Algebra" && dec26Hist.hasAlgebraDec26 && !dec26Subjs.includes("Kelas Intensif Algebra")) {
-materialFeeTotal += 30;
 } else {
 materialFeeTotal += 35;
 }
 });
-// Caj RM 5 bahan Disember 2026 bagi subjek cuti sekolah yang tidak bersambung (atau tiada kelas sambungan) pada Jan 2027
-if (dec26Subjs.includes("Asas BI")) {
-materialFeeTotal += 5;
-}
-if (dec26Subjs.includes("Asas Matematik") && !selectedRawNames.includes("Kelas Asas Matematik")) {
-materialFeeTotal += 5;
-}
-if (dec26Subjs.includes("Kelas Intensif Algebra") && !selectedRawNames.includes("Kelas Intensif Algebra")) {
-materialFeeTotal += 5;
-}
 }
 
 var firstMonthFee = hasDec26 ? dec26Fee : s27MonthlyFee;
