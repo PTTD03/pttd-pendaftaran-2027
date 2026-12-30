@@ -94,9 +94,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
 .unverified-notice { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; padding: 8px 10px; border-radius: 6px; display: none; margin-top: 6px; font-size: 12px; line-height: 1.5; }
 .health-special-box { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 12px; margin-top: 12px; }
 .lain-lain-box { background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 8px; padding: 12px; margin-top: 12px; display: none; }
-.dec26-holiday-box { background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 8px; padding: 12px; margin-top: 12px; display: none; }
-.dec26-holiday-title { font-size: 13px; font-weight: bold; color: #92400E; margin-bottom: 3px; }
-.dec26-holiday-sub { font-size: 12px; color: #B45309; margin-bottom: 8px; line-height: 1.45; }
 .subject-box { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px; margin-top: 5px; }
 .subject-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .subject-grid.flexible-grid { grid-template-columns: 1fr; }
@@ -158,7 +155,6 @@ display: none;
 .upload-notice { background: #FEF3C7; border: 1px solid #FCD34D; border-radius: 6px; padding: 10px; margin-top: 12px; font-size: 13px; color: #78350F; line-height: 1.5; grid-column: span 2; }
 @media (max-width: 600px) { .upload-notice { grid-column: span 1; } }
 
-/* GAYA RINCIAN YURAN */
 .fee-card { background: #FFFBEB; border: 2px dashed #F59E0B; border-radius: 10px; padding: 18px; margin-top: 20px; }
 .fee-breakdown-box { 
 background: white; 
@@ -308,6 +304,7 @@ touch-action: pan-y;
 .btn-submit:hover { background: #1E40AF; }
 .btn-submit:disabled { background: #94A3B8; cursor: not-allowed; }
 
+.req { color: #DC2626; font-weight: 700; margin-left: 2px; }
 .field-error {
 border: 2px solid #DC2626 !important;
 background-color: #FEF2F2 !important;
@@ -325,7 +322,6 @@ box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
 <h1>Pusat Tuisyen Teraju Didik</h1>
 <p class="subtitle">Borang Pendaftaran Pelajar Sesi 2027 (Pengkalan / Pasir Puteh)</p>
 
-<!-- NOTIFIKASI DRAF AUTO-SIMPAN -->
 <div id="draftBanner" class="draft-banner">
 <span>💾 <strong>Draf borang dipulihkan secara automatik.</strong> (Fail gambar/PDF perlu dipilih semula jika ada).</span>
 <button type="button" class="btn-reset-draft" onclick="clearDraftAndReset()">Padam Draf</button>
@@ -333,7 +329,6 @@ box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
 
 <form id="pttdForm" novalidate>
 
-<!-- 1. MAKLUMAT PELAJAR, SUBJEK & DOKUMEN -->
 <div class="section-title">1. Maklumat Pelajar, Subjek & Dokumen</div>
 <p style="font-size: 13px; color: #4B5563; margin: 0 0 15px 0;">
 Sila lengkapkan maklumat <strong>Anak Pertama</strong> dan tekan butang <strong>Simpan</strong>. Jika ingin mendaftarkan lebih daripada seorang anak, butang tambah anak seterusnya akan muncul selepas disimpan.
@@ -341,7 +336,6 @@ Sila lengkapkan maklumat <strong>Anak Pertama</strong> dan tekan butang <strong>
 
 <div id="childrenContainer"></div>
 
-<!-- KOTAK TAMBAH ANAK SETERUSNYA -->
 <div id="addNextChildBox" class="add-next-child-box">
 <div style="font-size: 13.5px; font-weight: bold; color: #1E3A8A; margin-bottom: 8px;" id="addNextChildPrompt">
 Ingin mendaftarkan anak seterusnya?
@@ -351,7 +345,6 @@ Ingin mendaftarkan anak seterusnya?
 </button>
 </div>
 
-<!-- 2. MAKLUMAT IBU BAPA / PENJAGA -->
 <div class="section-title">2. Maklumat Ibu / Bapa / Penjaga</div>
 <div class="grid">
 <div class="form-group full">
@@ -382,7 +375,6 @@ Sila pilih Tahun/Tingkatan dan Subjek untuk melihat perincian Yuran Permulaan.
 </div>
 </div>
 
-<!-- 3. TERMA & SYARAT RASMI PTTD (10 FASA LENGKAP) -->
 <div class="section-title">3. Terma & Syarat PTTD</div>
 <div class="tnc-container">
 <h5>1. Pendaftaran</h5>
@@ -423,7 +415,7 @@ Sila pilih Tahun/Tingkatan dan Subjek untuk melihat perincian Yuran Permulaan.
 
 <h5>5. Kelas Semasa Cuti Umum</h5>
 <ul>
-<li>Kelas tidak akan dijalankan pada hari cuti umum (Rujuk Kalendar Akademik 2026 untuk senarai Cuti Umum 2026).</li>
+<li>Kelas tidak akan dijalankan pada hari cuti umum (Rujuk Kalendar Akademik 2027 untuk senarai Cuti Umum 2027).</li>
 <li>Sekiranya terdapat keperluan untuk mengadakan kelas pada hari cuti umum, pihak pusat tuisyen akan memaklumkan kepada pihak ibu bapa atau penjaga terlebih dahulu.</li>
 <li>Yuran bulanan tidak akan ditolak atau dipulangkan atas sebab cuti umum.</li>
 </ul>
@@ -493,11 +485,10 @@ Sila pilih Tahun/Tingkatan dan Subjek untuk melihat perincian Yuran Permulaan.
 </label>
 </div>
 
-<!-- PERAKUAN PERLINDUNGAN DATA PERIBADI (PDPA) -->
 <div class="pdpa-box" id="boxPdpa">
 <label style="font-weight: bold; margin-bottom: 8px; display: block; color: var(--primary);">Perakuan Perlindungan Data Peribadi (PDPA) *</label>
 <div class="pdpa-text">
-"Saya mengesahkan bahawa semua maklumat yang diberikan adalah benar dan tepat. Saya memberi kebaran kepada pihak <strong>Pusat Tuisyen Teraju Didik</strong> untuk mengumpul, menyimpan, dan memproses data peribadi saya serta anak/jagaan saya bagi tujuan rekod pendaftaran, pengurusan kelas, pengebilan yuran/resit, keselamatan, dan komunikasi rasmi selaras dengan Akta Perlindungan Data Peribadi 2010 (PDPA)."
+"Saya mengesahkan bahawa semua maklumat yang diberikan adalah benar dan tepat. Saya memberi kebenaran kepada pihak <strong>Pusat Tuisyen Teraju Didik</strong> untuk mengumpul, menyimpan, dan memproses data peribadi saya serta anak/jagaan saya bagi tujuan rekod pendaftaran, pengurusan kelas, pengebilan yuran/resit, keselamatan, dan komunikasi rasmi selaras dengan Akta Perlindungan Data Peribadi 2010 (PDPA)."
 </div>
 <label class="checkbox-item" style="margin-bottom: 0;">
 <input type="checkbox" id="chkPdpa" required>
@@ -511,16 +502,14 @@ Sila pilih Tahun/Tingkatan dan Subjek untuk melihat perincian Yuran Permulaan.
 
 <script>
 var scriptURL = 'https://script.google.com/macros/s/AKfycbyEte8xaAluH_sX3tAxcKi2umpyrQNhvJ-tb6HHgs6pnwr3nmPi-Z9v8mZgt5IKkFo/exec';
+var REGISTRATION_SESSION = '2027';
 
-// =========================================================================
-// NOMBOR WHATSAPP RASMI CAWANGAN (FORMAT 601XXXXXXX)
-// =========================================================================
 var WHATSAPP_NUMBERS = {
 "Pengkalan": "60195702760",
 "Pasir Puteh": "60199272760"
 };
 
-var DRAFT_STORAGE_KEY = 'pttd_registration_draft_2027_v1';
+var DRAFT_STORAGE_KEY = 'pttd_registration_draft_2027_v2';
 var isRestoringDraft = false;
 
 var activeChildCount = 0;
@@ -550,6 +539,26 @@ var childSavedState = {};
 var childTotalsByIndex = {};
 var autoCheckedICMap = {};
 var plainTextFeeSummary = "";
+
+function markRequired(root) {
+(root || document).querySelectorAll('label').forEach(function(l) {
+if (l.dataset.req) return;
+var w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), n;
+while ((n = w.nextNode())) {
+var idx = n.nodeValue.indexOf('*');
+if (idx > -1) {
+var p = n.parentNode, sp = document.createElement('span');
+sp.className = 'req'; sp.textContent = '*';
+p.insertBefore(document.createTextNode(n.nodeValue.slice(0, idx)), n);
+p.insertBefore(sp, n);
+p.insertBefore(document.createTextNode(n.nodeValue.slice(idx + 1)), n);
+p.removeChild(n);
+break;
+}
+}
+l.dataset.req = '1';
+});
+}
 
 function getOrdinal(index) {
 return ordinalWords[index - 1] || ("Ke-" + index);
@@ -654,15 +663,6 @@ formatEl.value = "Regular";
 }
 }
 
-function getSelectedDec26Subjects(index) {
-var gradeEl = document.getElementById('grade2027_' + index);
-var grade = gradeEl ? gradeEl.value : "";
-if (!PRIMARY_GRADES.includes(grade) && !ALL_SEC_GRADES.includes(grade)) return [];
-return Array.from(document.querySelectorAll('.dec26-item-' + index + ':checked')).map(function(cb) {
-return cb.value;
-});
-}
-
 function getSelectedSubjectsWithFormat(index) {
 var gradeEl = document.getElementById('grade2027_' + index);
 var grade = gradeEl ? gradeEl.value : "";
@@ -725,10 +725,8 @@ ${i > 1 ? `<button type="button" id="btnRemoveChild_${i}" onclick="removeLastChi
 </div>
 </div>
 
-<!-- PAPARAN RINGKASAN BILA SUDAH DISIMPAN -->
 <div id="savedSummary_${i}" class="saved-summary-box"></div>
 
-<!-- BORANG INPUT ANAK -->
 <div id="childFormBody_${i}">
 <div class="student-type">
 <label class="radio-card active" id="lblBaru_${i}">
@@ -878,7 +876,6 @@ Yuran pendaftaran akan masih dikira (<strong>RM 25</strong>). Sekiranya anda mer
 </div>
 </div>
 
-<!-- ALAHAN, KESIHATAN & KEPERLUAN PEMBELAJARAN KHAS -->
 <div class="health-special-box grid">
 <div class="form-group">
 <label>Alahan & Masalah Kesihatan (Jika Ada)</label>
@@ -906,7 +903,6 @@ Yuran pendaftaran akan masih dikira (<strong>RM 25</strong>). Sekiranya anda mer
 </div>
 </div>
 
-<!-- RUANGAN KHAS UNTUK KATEGORI LAIN-LAIN -->
 <div class="lain-lain-box" id="lainLainBox_${i}">
 <div style="font-size:13px; font-weight:bold; color:#1E3A8A; margin-bottom:8px;">📝 Maklumat Program / Kelas Khas (Kumpulan Kecil & Personal Sahaja)</div>
 <div class="grid">
@@ -922,13 +918,6 @@ Yuran pendaftaran akan masih dikira (<strong>RM 25</strong>). Sekiranya anda mer
 <div style="font-size:12px; color:#1E40AF; margin-top:6px;">
 Kadar yuran bulanan: <strong>Kumpulan Kecil (RM 140 / subjek)</strong> | <strong>Personal 1-to-1 (RM 240 / subjek)</strong>. Sila pilih subjek & saiz kelas di bawah.
 </div>
-</div>
-
-<!-- PROGRAM CUTI SEKOLAH DISEMBER 2026 -->
-<div class="dec26-holiday-box" id="dec26HolidayBox_${i}">
-<div class="dec26-holiday-title" id="dec26HolidayTitle_${i}">📅 Program Cuti Sekolah Disember 2026 (Pilihan)</div>
-<div class="dec26-holiday-sub" id="dec26HolidaySub_${i}"></div>
-<div class="subject-grid" id="dec26HolidayGrid_${i}"></div>
 </div>
 
 <div id="packageChoiceSection_${i}" class="form-group full" style="margin-top: 15px; display:none;">
@@ -972,6 +961,7 @@ Kadar yuran bulanan: <strong>Kumpulan Kecil (RM 140 / subjek)</strong> | <strong
 `;
 
 container.appendChild(card);
+markRequired(card);
 updateAddNextBoxVisibility();
 calculateTotalFees();
 
@@ -981,16 +971,12 @@ card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 saveDraftToLocalStorage();
 }
 
-// =========================================================================
-// AUTO-SIMPAN DRAF SEMENTARA (LOCALSTORAGE)
-// =========================================================================
 function saveDraftToLocalStorage() {
 if (isRestoringDraft) return;
 try {
 var childrenDraft = [];
 for (var i = 1; i <= activeChildCount; i++) {
 var checkedSubjs = Array.from(document.querySelectorAll('.subj-item-' + i + ':checked')).map(function(cb) { return cb.value; });
-var checkedDec26 = Array.from(document.querySelectorAll('.dec26-item-' + i + ':checked')).map(function(cb) { return cb.value; });
 var subjectModes = {};
 checkedSubjs.forEach(function(s) {
 var mEl = document.getElementById('subjMode_' + i + '_' + sanitizeSubjKey(s));
@@ -1029,7 +1015,6 @@ healthDetail: document.getElementById('healthDetail_' + i).value,
 specialCategory: document.getElementById('specialCategory_' + i).value,
 specialDetail: document.getElementById('specialDetail_' + i).value,
 packageSelect: pkgEl ? pkgEl.value : '',
-dec26Subjects: checkedDec26,
 selectedSubjects: checkedSubjs,
 subjectModes: subjectModes
 });
@@ -1059,8 +1044,8 @@ if (!raw) return false;
 var draft = JSON.parse(raw);
 if (!draft || !draft.children || draft.children.length === 0) return false;
 
-var hasContent = draft.guardianName || draft.homeAddress || draft.children.some(function(c) {
-return c.studentName || c.icNumber || c.grade2027;
+var hasContent = draft.guardianName || draft.homeAddress || draft.fatherPhone || draft.motherPhone || draft.children.some(function(c) {
+return c.studentName || c.icNumber || c.grade2027 || c.studentPhone;
 });
 if (!hasContent) return false;
 
@@ -1133,12 +1118,6 @@ document.getElementById('healthDetail_' + i).value = cData.healthDetail || '';
 document.getElementById('specialCategory_' + i).value = cData.specialCategory || 'Tiada';
 toggleHealthOrSpecialDetail(i, 'special');
 document.getElementById('specialDetail_' + i).value = cData.specialDetail || '';
-
-if (Array.isArray(cData.dec26Subjects)) {
-document.querySelectorAll('.dec26-item-' + i).forEach(function(cb) {
-cb.checked = cData.dec26Subjects.includes(cb.value);
-});
-}
 
 var pkgEl = document.getElementById('packageSelect_' + i);
 if (pkgEl && cData.packageSelect) {
@@ -1348,7 +1327,6 @@ var sSchool = document.getElementById('schoolName_' + index).value.trim();
 var sClassName = document.getElementById('schoolClassName_' + index).value.trim();
 var sStreamSel = document.getElementById('schoolStream_' + index).value;
 var sStreamOther = document.getElementById('schoolStreamOther_' + index).value.trim();
-var dec26Subjs = getSelectedDec26Subjects(index);
 var selectedItems = getSelectedSubjectsWithFormat(index);
 var checkedSubjs = selectedItems.map(function(s) { return s.name; });
 
@@ -1382,8 +1360,8 @@ return;
 }
 }
 
-if (checkedSubjs.length === 0 && dec26Subjs.length === 0) {
-showFieldErrorAndScroll('subjectListContainer_' + index, 'Sila pilih sekurang-kurangnya SATU subjek (Sesi 2027 atau Program Cuti Sekolah Dis 2026) untuk Anak ' + ord + '.', null);
+if (checkedSubjs.length === 0) {
+showFieldErrorAndScroll('subjectListContainer_' + index, 'Sila pilih sekurang-kurangnya SATU subjek (Sesi 2027) untuk Anak ' + ord + '.', null);
 return;
 }
 
@@ -1429,16 +1407,9 @@ var fileResultInput = document.getElementById('fileResult_' + index);
 var icDocName = (fileICInput && fileICInput.files[0]) ? fileICInput.files[0].name : "Tiada";
 var resDocName = (fileResultInput && fileResultInput.files[0]) ? fileResultInput.files[0].name : "Tiada";
 
-var allSubjectDisplayList = [];
-if (dec26Subjs.length > 0) {
-allSubjectDisplayList.push("Cuti Dis 2026: " + dec26Subjs.join(', '));
-}
-if (selectedItems.length > 0) {
 var s27Text = (format === "Flexible")
 ? selectedItems.map(function(s) { return s.display; }).join(', ')
 : checkedSubjs.join(', ');
-allSubjectDisplayList.push(s27Text);
-}
 
 var summaryBox = document.getElementById('savedSummary_' + index);
 summaryBox.innerHTML = `
@@ -1448,7 +1419,7 @@ summaryBox.innerHTML = `
 - <strong>No. MyKad/MyKid:</strong> ${sIC} | <strong>Tarikh Lahir:</strong> ${sBirth}<br>
 - <strong>Sekolah:</strong> ${sSchool} (Kelas: ${sClassName}) | <strong>Tingkatan/Tahun:</strong> ${gradeSummaryLabel} (${branch})${streamInfo}<br>
 - <strong>Kesihatan/Alahan:</strong> ${healthText} | <strong>Keperluan Khas:</strong> ${specialText}<br>
-- <strong>Subjek (${selectedItems.length + dec26Subjs.length}):</strong> ${allSubjectDisplayList.join(' | ')}<br>
+- <strong>Subjek (${selectedItems.length}):</strong> ${s27Text}<br>
 - <strong>Dokumen Dilampirkan:</strong> IC (${icDocName}) | Keputusan (${resDocName})
 </div>
 `;
@@ -1523,7 +1494,6 @@ btnCheck.style.display = (type === 'LAMA') ? 'block' : 'none';
 if (type === 'BARU') {
 verifiedOldStudent[index] = false;
 unverifiedOldClaim[index] = false;
-dec26HistoryMap[index] = { hasAsasMathDec26: false, hasAlgebraDec26: false };
 document.getElementById('verifiedBadge_' + index).style.display = 'none';
 document.getElementById('unverifiedNotice_' + index).style.display = 'none';
 }
@@ -1572,6 +1542,18 @@ digits = '0' + digits;
 return digits;
 }
 
+function prefillFromLookupData(index, data) {
+if (!document.getElementById('studentName_' + index).value) document.getElementById('studentName_' + index).value = data.studentName || '';
+if (!document.getElementById('schoolName_' + index).value) document.getElementById('schoolName_' + index).value = data.schoolName || '';
+var stuPhone = normalizeDisplayPhone(data.studentPhone);
+if (!document.getElementById('studentPhone_' + index).value) document.getElementById('studentPhone_' + index).value = (stuPhone === '-') ? '' : stuPhone;
+
+if (!document.getElementById('guardianName').value) document.getElementById('guardianName').value = data.guardianName || '';
+if (!document.getElementById('fatherPhone').value && data.fatherPhone) document.getElementById('fatherPhone').value = normalizeDisplayPhone(data.fatherPhone);
+if (!document.getElementById('motherPhone').value && data.motherPhone) document.getElementById('motherPhone').value = normalizeDisplayPhone(data.motherPhone);
+if (!document.getElementById('homeAddress').value) document.getElementById('homeAddress').value = data.homeAddress || '';
+}
+
 function checkICForChild(index, isSilentAutoCheck) {
 var ic = document.getElementById('icNumber_' + index).value.trim();
 if (!ic) {
@@ -1586,9 +1568,10 @@ btn.innerText = 'Menyemak...';
 btn.disabled = true;
 }
 
-fetch(scriptURL + '?ic=' + encodeURIComponent(ic))
+fetch(scriptURL + '?ic=' + encodeURIComponent(ic) + '&session=' + encodeURIComponent(REGISTRATION_SESSION))
 .then(response => response.json())
 .then(data => {
+if (data && data.error) throw new Error(data.error);
 if (btn) {
 btn.innerText = 'Semak';
 btn.disabled = false;
@@ -1607,24 +1590,23 @@ toggleChildStatus(index, 'LAMA');
 
 verifiedOldStudent[index] = true;
 unverifiedOldClaim[index] = false;
-dec26HistoryMap[index] = {
-hasAsasMathDec26: !!(data && data.hasAsasMathDec26),
-hasAlgebraDec26: !!(data && data.hasAlgebraDec26)
-};
 document.getElementById('verifiedBadge_' + index).style.display = 'inline-block';
 document.getElementById('unverifiedNotice_' + index).style.display = 'none';
 
-if (!document.getElementById('studentName_' + index).value) document.getElementById('studentName_' + index).value = data.studentName || '';
-if (!document.getElementById('schoolName_' + index).value) document.getElementById('schoolName_' + index).value = data.schoolName || '';
-var stuPhone = normalizeDisplayPhone(data.studentPhone);
-if (!document.getElementById('studentPhone_' + index).value) document.getElementById('studentPhone_' + index).value = (stuPhone === '-') ? '' : stuPhone;
-
-if (!document.getElementById('guardianName').value) document.getElementById('guardianName').value = data.guardianName || '';
-if (!document.getElementById('fatherPhone').value && data.fatherPhone) document.getElementById('fatherPhone').value = normalizeDisplayPhone(data.fatherPhone);
-if (!document.getElementById('motherPhone').value && data.motherPhone) document.getElementById('motherPhone').value = normalizeDisplayPhone(data.motherPhone);
-if (!document.getElementById('homeAddress').value) document.getElementById('homeAddress').value = data.homeAddress || '';
+prefillFromLookupData(index, data);
 
 alert('✅ Rekod Pelajar Lama Ditemui! Status ditukar kepada Pelajar Lama secara automatik, maklumat diisi, dan Yuran Pendaftaran dikecualikan.');
+} else if (data.fromDec26Only) {
+verifiedOldStudent[index] = false;
+unverifiedOldClaim[index] = false;
+document.getElementById('verifiedBadge_' + index).style.display = 'none';
+document.getElementById('unverifiedNotice_' + index).style.display = 'none';
+
+prefillFromLookupData(index, data);
+
+if (!isSilentAutoCheck) {
+alert('ℹ️ Rekod Program Cuti Sekolah Disember 2026 ditemui! Maklumat pelajar telah diisi secara automatik untuk pendaftaran Sesi 2027.');
+}
 } else if (!isSilentAutoCheck) {
 verifiedOldStudent[index] = false;
 unverifiedOldClaim[index] = true;
@@ -1636,6 +1618,7 @@ calculateTotalFees();
 saveDraftToLocalStorage();
 })
 .catch(err => {
+if (!isSilentAutoCheck) alert('⚠️ Semakan IC tidak dapat disambungkan ke sistem. Pendaftaran masih boleh diteruskan dan Admin akan semak status pelajar lama secara manual.');
 if (btn) {
 btn.innerText = 'Semak';
 btn.disabled = false;
@@ -1657,10 +1640,10 @@ if (!noticeEl) return;
 var checkedSubjs = Array.from(document.querySelectorAll('.subj-item-' + index + ':checked')).map(cb => cb.value);
 var msgs = [];
 if (checkedSubjs.includes("Kelas Asas Matematik")) {
-msgs.push("ℹ️ Kelas Asas Matematik terhad kepada 10 pelajar setiap sesi. Yuran bahan sambungan RM 30 (jika sambung dari Dis 2026) atau RM 35 (permulaan baharu 2027). Pengesahan kekosongan tempat akan dimaklumkan oleh pihak pejabat PTTD.");
+msgs.push("ℹ️ Kelas Asas Matematik (Sesi 2027) terhad kepada 10 pelajar setiap sesi. Yuran bahan RM 30 (jika sambung dari Cuti Dis 2026) atau RM 35 (permulaan baharu 2027). Pengesahan kekosongan tempat akan dimaklumkan oleh pihak pejabat PTTD.");
 }
 if (checkedSubjs.includes("Kelas Intensif Algebra")) {
-msgs.push("ℹ️ Sambungan Kelas Intensif Algebra (2027): Yuran bahan tambahan RM 30 (jika sambung dari Dis 2026 — RM 5 cuti + RM 30 sambungan = RM 35) atau RM 35 (permulaan baharu 2027). Yuran bulanan RM 100 (solo) atau +RM 80 jika diambil bersama subjek biasa lain.");
+msgs.push("ℹ️ Kelas Intensif Algebra (Sesi 2027): Yuran bahan RM 30 (jika sambung dari Cuti Dis 2026) atau RM 35 (permulaan baharu 2027). Yuran bulanan RM 100 (solo) atau +RM 80 jika diambil bersama subjek biasa lain.");
 }
 if (msgs.length > 0) {
 noticeEl.innerHTML = msgs.join("<br>");
@@ -1668,25 +1651,6 @@ noticeEl.style.display = "block";
 } else {
 noticeEl.style.display = "none";
 }
-}
-
-function onDec26CheckboxToggle(index) {
-var dec26Subjs = getSelectedDec26Subjects(index);
-var pkgSelect = document.getElementById('packageSelect_' + index);
-var format = document.getElementById('classFormat_' + index).value;
-
-if (dec26Subjs.length > 0 && pkgSelect && format === "Regular") {
-var anyManualS27 = Array.from(document.querySelectorAll('.subj-item-' + index)).some(function(cb) {
-return !cb.disabled && cb.checked;
-});
-if (!anyManualS27 && pkgSelect.value !== "Custom") {
-pkgSelect.value = "Custom";
-handleChildPackageChange(index);
-return;
-}
-}
-calculateTotalFees();
-saveDraftToLocalStorage();
 }
 
 function onSubjectCheckboxToggle(index, cbEl, skipRecalc) {
@@ -1707,41 +1671,6 @@ if (!skipRecalc) {
 updateAsasMathNotice(index);
 calculateTotalFees();
 saveDraftToLocalStorage();
-}
-}
-
-function renderDec26HolidayBox(index, grade) {
-var decBox = document.getElementById('dec26HolidayBox_' + index);
-var titleEl = document.getElementById('dec26HolidayTitle_' + index);
-var subEl = document.getElementById('dec26HolidaySub_' + index);
-var gridEl = document.getElementById('dec26HolidayGrid_' + index);
-
-if (PRIMARY_GRADES.includes(grade)) {
-decBox.style.display = "block";
-titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — Tahun 3 hingga Tahun 6)";
-subEl.innerHTML = '1 Subjek: <strong>RM 100</strong> | Pakej 2 Subjek: <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan Cuti: <strong>RM 5/subjek</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>.';
-gridEl.innerHTML =
-'<label style="display:flex; align-items:center; gap:6px; background:white; border:1px solid #FCD34D; padding:7px 10px; border-radius:6px; margin:0; cursor:pointer;">' +
-'<input type="checkbox" class="dec26-item-' + index + '" value="Asas BI" onchange="onDec26CheckboxToggle(' + index + ')">' +
-'<span>Asas BI (DEC26)</span>' +
-'</label>' +
-'<label style="display:flex; align-items:center; gap:6px; background:white; border:1px solid #FCD34D; padding:7px 10px; border-radius:6px; margin:0; cursor:pointer;">' +
-'<input type="checkbox" class="dec26-item-' + index + '" value="Asas Matematik" onchange="onDec26CheckboxToggle(' + index + ')">' +
-'<span>Asas Matematik (DEC26)</span>' +
-'</label>';
-} else if (ALL_SEC_GRADES.includes(grade)) {
-var gradeTierText = UPPER_SEC_GRADES.includes(grade) ? "Tingkatan 4 & Tingkatan 5" : "Tingkatan 1 hingga Tingkatan 3";
-decBox.style.display = "block";
-titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — " + gradeTierText + ")";
-subEl.innerHTML = 'Kelas Intensif Algebra (Dis 2026): <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan Cuti: <strong>RM 5</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>. Jika mahu teruskan mulai 2027, tanda <em>Kelas Intensif Algebra</em> di senarai subjek bawah (baki bahan sambungan hanya RM 30).';
-gridEl.innerHTML =
-'<label style="display:flex; align-items:center; gap:6px; background:white; border:1px solid #FCD34D; padding:7px 10px; border-radius:6px; margin:0; cursor:pointer; grid-column: span 2;">' +
-'<input type="checkbox" class="dec26-item-' + index + '" value="Kelas Intensif Algebra" onchange="onDec26CheckboxToggle(' + index + ')">' +
-'<span>Kelas Intensif Algebra (DEC26 — RM 180)</span>' +
-'</label>';
-} else {
-decBox.style.display = "none";
-gridEl.innerHTML = "";
 }
 }
 
@@ -1777,7 +1706,6 @@ var customWrap = document.getElementById('customSubjInputWrap_' + index);
 if (customWrap) customWrap.style.display = "none";
 
 updateClassFormatDropdownOptions(index);
-renderDec26HolidayBox(index, grade);
 loadSubjectsForChild(index);
 }
 
@@ -2005,9 +1933,6 @@ cb.disabled = false;
 }
 } else {
 cb.disabled = false;
-if (pkg === "Custom" && getSelectedDec26Subjects(index).length > 0 && !isRestoringDraft) {
-cb.checked = false;
-}
 }
 } else {
 if (pkg === "PakejAll") {
@@ -2018,9 +1943,6 @@ cb.checked = true;
 cb.disabled = true;
 } else {
 cb.disabled = false;
-if (pkg === "Custom" && getSelectedDec26Subjects(index).length > 0 && !isRestoringDraft) {
-cb.checked = false;
-}
 }
 }
 });
@@ -2128,7 +2050,7 @@ var hasAddMath = normalUpperSubjs.includes("Matematik Tambahan");
 
 var upperBaseFee = 0;
 if (uCount === 1) {
-upperBaseFee = hasAddMath ? 80 : 60;
+upperBaseFee = hasAlgebraUpper ? (hasAddMath ? 70 : 45) : (hasAddMath ? 80 : 60);
 } else if (uCount > 1 && uCount < 5) {
 if (hasAddMath) {
 var nonAddMathCount = uCount - 1;
@@ -2160,7 +2082,6 @@ return (count === 1) ? 60 : count * 45;
 function calculateTotalFees() {
 var grandTotalInitial = 0;
 var grandTotalMonthly = 0;
-var hasAnyNextMonthFee = false;
 
 var htmlBlocks = [];
 var plainBlocks = [];
@@ -2175,30 +2096,19 @@ var gradeSelect = document.getElementById('grade2027_' + i);
 var grade = gradeSelect ? gradeSelect.value : "";
 var branchSelect = document.getElementById('branchSelect_' + i);
 var branch = branchSelect ? branchSelect.value : "Pengkalan";
-var dec26Subjs = getSelectedDec26Subjects(i);
 var selectedItems = getSelectedSubjectsWithFormat(i);
 var selectedRawNames = selectedItems.map(function(s) { return s.rawName; });
 var selectedDisplayNames = selectedItems.map(function(s) { return s.name; });
 var isVerifiedLama = verifiedOldStudent[i] === true;
 var isUnverifiedClaim = unverifiedOldClaim[i] === true;
 var dec26Hist = dec26HistoryMap[i] || { hasAsasMathDec26: false, hasAlgebraDec26: false };
-var hasDec26 = (dec26Subjs.length > 0);
-var isDec26Only = (hasDec26 && selectedItems.length === 0);
 
-if (!grade || (selectedItems.length === 0 && !hasDec26)) {
+if (!grade || selectedItems.length === 0) {
 childTotalsByIndex[i] = 0;
 continue;
 }
 
-var regFee = isVerifiedLama ? 0 : (hasDec26 ? 20 : 25);
-var dec26Fee = 0;
-if (hasDec26) {
-if (ALL_SEC_GRADES.includes(grade)) {
-dec26Fee = 180;
-} else {
-dec26Fee = (dec26Subjs.length >= 2) ? 180 : 100;
-}
-}
+var regFee = isVerifiedLama ? 0 : 25;
 
 var formatSelect = document.getElementById('classFormat_' + i);
 var format = (grade === "Lain-lain") ? "Flexible" : (formatSelect ? formatSelect.value : "Regular");
@@ -2208,21 +2118,11 @@ var pkgVal = pkgSelect ? pkgSelect.value : "Custom";
 var s27MonthlyFee = computeMonthlyFee(grade, format, pkgVal, selectedRawNames, selectedItems);
 var materialFeeTotal = 0;
 
-if (isDec26Only) {
-// Cuti Dis 2026 sahaja: RM 5/subjek
-materialFeeTotal = dec26Subjs.length * 5;
-} else {
-// 1. Kira yuran bahan Cuti Dis 2026 (RM 5/subjek) jika dipilih
-materialFeeTotal += dec26Subjs.length * 5;
-
-// 2. Kira yuran bahan Sesi 2027 (RM 35/subjek penuh, atau RM 30 sambungan jika sudah ambil cuti Dis 2026)
 selectedRawNames.forEach(function(subjek) {
 if (subjek === "Kelas Asas Matematik") {
-var hadMathCuti = dec26Subjs.includes("Asas Matematik") || dec26Hist.hasAsasMathDec26;
-materialFeeTotal += hadMathCuti ? 30 : 35;
+materialFeeTotal += dec26Hist.hasAsasMathDec26 ? 30 : 35;
 } else if (subjek === "Kelas Intensif Algebra") {
-var hadAlgCuti = dec26Subjs.includes("Kelas Intensif Algebra") || dec26Hist.hasAlgebraDec26;
-materialFeeTotal += hadAlgCuti ? 30 : 35;
+materialFeeTotal += dec26Hist.hasAlgebraDec26 ? 30 : 35;
 } else if (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") {
 if (subjek === "Matematik" || subjek === "Matematik Tambahan" || subjek === "Fizik") materialFeeTotal += 50;
 else materialFeeTotal += 35;
@@ -2230,12 +2130,9 @@ else materialFeeTotal += 35;
 materialFeeTotal += 35;
 }
 });
-}
 
-var firstMonthFee = hasDec26 ? dec26Fee : s27MonthlyFee;
-var firstMonthLabel = hasDec26
-? "Yuran Bulan Pertama (Cuti Sekolah Dis 2026)"
-: "Yuran Bulan Pertama";
+var firstMonthFee = s27MonthlyFee;
+var firstMonthLabel = "Yuran Bulan Pertama";
 
 var childTotal = regFee + materialFeeTotal + firstMonthFee;
 childTotalsByIndex[i] = childTotal;
@@ -2244,9 +2141,8 @@ grandTotalInitial += childTotal;
 var regNote = "";
 if (isVerifiedLama) regNote = " (Pelajar Lama Disahkan)";
 else if (isUnverifiedClaim) regNote = " (Tertakluk Semakan Admin)";
-else if (hasDec26) regNote = " (Kadar Program Cuti Sekolah Dis 2026)";
 
-var gradeDisplay = grade;
+var gradeDisplay = formatGradeDisplayLabel(grade);
 var durationTxt = "";
 if (grade === "Lain-lain") {
 var lvlEl = document.getElementById('lainLainLevel_' + i);
@@ -2257,7 +2153,7 @@ gradeDisplay = "Lain-lain: " + lvlTxt;
 }
 
 var formatTag = (format === "Flexible" && grade !== "Lain-lain") ? " - Fleksibel" : "";
-var totalSubjCount = selectedItems.length + dec26Subjs.length;
+var totalSubjCount = selectedItems.length;
 var s27LineText = (format === "Flexible")
 ? selectedItems.map(function(s) { return s.display; }).join(", ")
 : selectedDisplayNames.join(", ");
@@ -2265,9 +2161,6 @@ var s27LineText = (format === "Flexible")
 var subjHTML = "";
 if (durationTxt) {
 subjHTML += '<div>• <strong>Tempoh Kelas:</strong> ' + escapeHTML(durationTxt) + '</div>';
-}
-if (hasDec26) {
-subjHTML += '<div>• <strong>Cuti Sekolah Dis 2026:</strong> ' + escapeHTML(dec26Subjs.join(", ")) + '</div>';
 }
 if (selectedItems.length > 0) {
 subjHTML += '<div>• <strong>Subjek Sesi 2027:</strong> ' + escapeHTML(s27LineText) + '</div>';
@@ -2300,7 +2193,6 @@ htmlBlocks.push(studentHTML);
 
 var pBlock = "👤 " + studentName + " (" + gradeDisplay + " - " + branch + formatTag + " - " + totalSubjCount + " Subjek)\n";
 if (durationTxt) pBlock += " • Tempoh Kelas: " + durationTxt + "\n";
-if (hasDec26) pBlock += " • Cuti Sekolah Dis 2026: " + dec26Subjs.join(", ") + "\n";
 if (selectedItems.length > 0) pBlock += " • Subjek Sesi 2027: " + s27LineText + "\n";
 pBlock += "\n";
 pBlock += " • Yuran Pendaftaran = RM " + regFee + regNote + "\n";
@@ -2309,26 +2201,14 @@ pBlock += " • " + firstMonthLabel + " = RM " + firstMonthFee + "\n";
 pBlock += " *Jumlah Yuran Permulaan Anak " + ord + " = RM " + childTotal + "*";
 plainBlocks.push(pBlock);
 
-if (isDec26Only) {
+grandTotalMonthly += s27MonthlyFee;
 monthlyHtmlRows.push(
 '<div class="fee-monthly-row">' +
 '<span>Anak ' + ord + ' (' + escapeHTML(studentName) + ')</span>' +
-'<span><strong>Tiada</strong> (Cuti Sekolah Dis 2026 sahaja)</span>' +
-'</div>'
-);
-monthlyPlainLines.push("Anak " + ord + " (" + studentName + ") = Tiada (Cuti Sekolah Dis 2026 sahaja)");
-} else {
-hasAnyNextMonthFee = true;
-grandTotalMonthly += s27MonthlyFee;
-var monthTag = hasDec26 ? " [Bermula Jan 2027]" : "";
-monthlyHtmlRows.push(
-'<div class="fee-monthly-row">' +
-'<span>Anak ' + ord + ' (' + escapeHTML(studentName) + ')' + escapeHTML(monthTag) + '</span>' +
 '<span><strong>RM ' + s27MonthlyFee + '</strong></span>' +
 '</div>'
 );
-monthlyPlainLines.push("Anak " + ord + " (" + studentName + ") = RM " + s27MonthlyFee + monthTag);
-}
+monthlyPlainLines.push("Anak " + ord + " (" + studentName + ") = RM " + s27MonthlyFee);
 }
 
 var displayEl = document.getElementById('feeBreakdownDisplay');
@@ -2339,7 +2219,7 @@ plainTextFeeSummary = "";
 return;
 }
 
-var monthlyTotalHtml = (monthlyHtmlRows.length > 1 && hasAnyNextMonthFee)
+var monthlyTotalHtml = (monthlyHtmlRows.length > 1)
 ? ('<div class="fee-monthly-total"><span>Jumlah Yuran Bulanan Keseluruhan</span><span>RM ' + grandTotalMonthly + '</span></div>')
 : '';
 
@@ -2360,7 +2240,7 @@ plainOutput += "----------------------------------------\n";
 plainOutput += "*JUMLAH YURAN PERMULAAN KESELURUHAN = RM " + grandTotalInitial + "*\n\n";
 plainOutput += "📅 Yuran mulai bulan kedua & seterusnya:\n";
 plainOutput += monthlyPlainLines.join("\n");
-if (monthlyPlainLines.length > 1 && hasAnyNextMonthFee) {
+if (monthlyPlainLines.length > 1) {
 plainOutput += "\n*Jumlah Yuran Bulanan = RM " + grandTotalMonthly + "*";
 }
 plainTextFeeSummary = plainOutput;
@@ -2431,7 +2311,6 @@ return false;
 }
 }
 
-var dec26Subjs = getSelectedDec26Subjects(i);
 var selectedItems = getSelectedSubjectsWithFormat(i);
 
 if (gVal === 'Lain-lain') {
@@ -2450,7 +2329,7 @@ return false;
 }
 }
 
-if (selectedItems.length === 0 && dec26Subjs.length === 0) {
+if (selectedItems.length === 0) {
 showFieldErrorAndScroll('subjectListContainer_' + i, 'Sila pilih sekurang-kurangnya SATU subjek untuk Anak ' + ord + '.', i);
 return false;
 }
@@ -2517,7 +2396,7 @@ for (var i = 1; i <= activeChildCount; i++) {
 var icVal = document.getElementById('icNumber_' + i).value.replace(/[^0-9]/g, '');
 var ord = getOrdinal(i);
 try {
-var res = await fetch(scriptURL + '?checkDuplicateIC=' + encodeURIComponent(icVal));
+var res = await fetch(scriptURL + '?checkDuplicateIC=' + encodeURIComponent(icVal) + '&session=' + encodeURIComponent(REGISTRATION_SESSION));
 var json = await res.json();
 if (json && json.duplicate) {
 var namaRekod = json.studentName ? (' (' + json.studentName.toUpperCase() + ')') : '';
@@ -2570,7 +2449,6 @@ var mediaConsentVal = document.querySelector('input[name="mediaConsent"]:checked
 var pdpaConsentVal = document.getElementById('chkPdpa').checked ? "SETUJU" : "TIDAK";
 for (var i = 1; i <= activeChildCount; i++) {
 var ord = getOrdinal(i);
-var dec26Subjs = getSelectedDec26Subjects(i);
 var selectedItems = getSelectedSubjectsWithFormat(i);
 var gradeVal = document.getElementById('grade2027_' + i).value;
 var formatVal = (gradeVal === "Lain-lain") ? "Flexible" : document.getElementById('classFormat_' + i).value;
@@ -2611,9 +2489,6 @@ var streamRowHTML = streamFinal ? `<div>• <strong>Aliran Kelas:</strong> ${str
 var lainRowHTML = (gradeVal === "Lain-lain")
 ? `<div>• <strong>Program Khas:</strong> ${lainLevelFinal} (Tempoh: ${lainDurationFinal})</div>`
 : '';
-var dec26RowHTML = (dec26Subjs.length > 0)
-? `<div>• <strong>Program Cuti Sekolah Dis 2026:</strong> ${dec26Subjs.join(', ')}</div>`
-: '';
 var s27SubjRowHTML = checkedSubjects
 ? `<div>• <strong>Subjek Sesi 2027:</strong> ${checkedSubjects}</div>`
 : '';
@@ -2630,12 +2505,12 @@ ${streamRowHTML}
 ${lainRowHTML}
 <div>• <strong>Tahun / Tingkatan:</strong> ${formatGradeDisplayLabel(gradeVal)} (${formatClassFormatLabel(formatVal)})</div>
 <div>• <strong>Cawangan:</strong> ${branchVal}</div>
-${dec26RowHTML}
 ${s27SubjRowHTML}
 <div>• <strong>Kesihatan/Alahan:</strong> ${healthFinal} | <strong>Keperluan Khas:</strong> ${specialFinal}</div>
 </div>
 `;
 childrenDataArray.push({
+session: REGISTRATION_SESSION,
 studentStatus: finalStatus,
 studentName: sNameVal,
 icNumber: sICVal,
@@ -2661,7 +2536,7 @@ studentPhone: document.getElementById('studentPhone_' + i).value,
 learningMode: 'FIZIKAL',
 branchSelect: branchVal,
 classFormat: formatVal,
-dec26Subjects: dec26Subjs.join(', '),
+dec26Subjects: '',
 selectedSubjects: checkedSubjects,
 subjectItems: selectedItems,
 mediaConsent: mediaConsentVal,
@@ -2720,11 +2595,10 @@ Pendaftaran anda telah berjaya direkodkan. Pihak pejabat <strong>Pusat Tuisyen T
 </div>
 `;
 
-// Bina pautan WhatsApp Pejabat mengikut Cawangan Anak Pertama
 var firstChildBranch = childrenDataArray[0].branchSelect || "Pengkalan";
 var targetWaPhone = WHATSAPP_NUMBERS[firstChildBranch] || WHATSAPP_NUMBERS["Pengkalan"];
 var studentNamesList = childrenDataArray.map(function(c, idx) {
-return (idx + 1) + ". " + c.studentName.toUpperCase() + " (" + c.grade2027 + " - " + c.branchSelect + ")";
+return (idx + 1) + ". " + c.studentName.toUpperCase() + " (" + formatGradeDisplayLabel(c.grade2027) + " - " + c.branchSelect + ")";
 }).join("\n");
 
 var waMessage = "Assalamualaikum / Salam Sejahtera Admin PTTD (" + firstChildBranch + "),\n\n" +
@@ -2739,6 +2613,7 @@ var waLink = "https://wa.me/" + targetWaPhone + "?text=" + encodeURIComponent(wa
 fetch(scriptURL, {
 method: 'POST',
 body: JSON.stringify({ 
+session: REGISTRATION_SESSION,
 multipleStudents: childrenDataArray,
 fullFeeTextSummary: feePlain,
 hasUnverifiedOldStudent: hasUnverifiedOldStudent,
@@ -2781,7 +2656,14 @@ btnSubmit.disabled = false;
 });
 });
 
-// Pulihkan draf jika ada; jika tiada, mulakan dengan Anak Pertama
+document.addEventListener('input', function(e) {
+var t = e.target;
+if ((t.tagName === 'INPUT' && t.type === 'text') || t.tagName === 'TEXTAREA') {
+if (/[<>]/.test(t.value)) t.value = t.value.replace(/[<>]/g, '');
+}
+});
+
+markRequired(document);
 if (!restoreDraftFromLocalStorage()) {
 addNextChild(true);
 }
